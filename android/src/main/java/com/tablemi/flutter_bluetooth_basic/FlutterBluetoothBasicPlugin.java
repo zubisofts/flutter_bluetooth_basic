@@ -50,7 +50,6 @@ public class FlutterBluetoothBasicPlugin implements FlutterPlugin, MethodCallHan
 
     private MethodChannel channel;
     private EventChannel stateChannel;
-    private Context context;
     private Activity activity;
 
     private BluetoothManager mBluetoothManager;
@@ -101,7 +100,6 @@ public class FlutterBluetoothBasicPlugin implements FlutterPlugin, MethodCallHan
 
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding binding) {
-        this.context = binding.getApplicationContext();
         channel = new MethodChannel(binding.getBinaryMessenger(), NAMESPACE + "/methods");
         stateChannel = new EventChannel(binding.getBinaryMessenger(), NAMESPACE + "/state");
         channel.setMethodCallHandler(this);
